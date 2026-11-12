@@ -5,7 +5,8 @@ product features (profiles, sleeping tabs, session restore, ⌘K, cookies, bookm
 forms). What remains is making real pages look and behave right, and making the browser complete enough to
 use all day.
 
-The open issues are below, in a **proposed** order. The owner decides the order; this is a starting point.
+This page is the near term: the open issues, in a **proposed** order. The owner decides the order. The long
+view, year by year to 1.0, is the [[Three Year Plan]]; the issues below are its first two quarters.
 
 ## Next up
 

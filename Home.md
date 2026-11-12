@@ -27,6 +27,7 @@ Everything has to fit in **60 MB**: the binary on disk and peak RAM. Today the b
 | [[Architecture]] | Crates, the page pipeline, threads, and the data structures that keep memory low |
 | [[Memory Budget]] | The 60 MB rule, how it is measured, and the fights it took to stay under it |
 | [[Roadmap]] | Open issues, the proposed order, and what "done" means for each |
+| [[Three Year Plan]] | 2027 to 2029: the web works, then safe and on every platform, then 1.0; with the memory plan and risks |
 
 ## Quick start
 
