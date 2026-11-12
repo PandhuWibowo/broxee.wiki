@@ -6,7 +6,7 @@ forms). What remains is making real pages look and behave right, and making the 
 use all day.
 
 This page is the near term: the open issues, in a **proposed** order. The owner decides the order. The long
-view, year by year to 1.0, is the [[Three Year Plan]]; the issues below are its first two quarters.
+view, year by year to 1.0, is the [[Three Year Plan]]; the issues below make up most of its 2027, and #34 is in Q2 2028.
 
 ## Next up
 
