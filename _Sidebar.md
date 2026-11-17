@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Goals and Principles]]
 - [[History]]
+- [[Screenshot History]]
 - [[Architecture]]
 - [[Memory Budget]]
 - [[Roadmap]]

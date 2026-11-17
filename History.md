@@ -88,6 +88,45 @@ The product features came in quick succession, each closing an issue:
 | #23 (PR #35) | Floats and clear, block formatting contexts. Each float laid out once, in place. Layout +4%, binary +16 KB. Wikipedia's infobox floats right |
 | #24 (PR #36) | `::before`/`::after`, `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`, `outline`. A pointer move restyles only when a rule can see the change |
 
+## Phase 7: what modern pages are made of (2026-11-13 to 14)
+
+| Issue | What landed |
+|---|---|
+| #37 | Web fonts: `@font-face`, WOFF and WOFF2 (with the glyf/loca/hmtx transforms), `unicode-range`; Figtree bundled for the interface |
+| #33 | Rounded corners, shadows, gradients, opacity and 2D transforms, then CSS background images with size, position and repeat |
+| #26 (PR #43) | Incremental layout: after a DOM change only the affected box is laid out again, checked against a full pass by a randomized test |
+| #27 (PRs #45, #46) | JavaScript classes, getters and setters, iterators, regex lookaround, then promises, async/await and generators on a statement machine |
+| #28 (PR #48) | `fetch`, `XMLHttpRequest` and `document.cookie`, with same-origin rules and CORS |
+| #29, #30 | Selecting and copying page text and find in page; an HTTP disk cache per profile |
+| #32 | Forms: select dropdowns, list boxes, field scrolling and selection, validation, multipart |
+
+## Phase 8: proving it stays right (2026-11-15)
+
+| Issue | What landed |
+|---|---|
+| #51 (PR #151) | Function bodies parsed on their first call: singapay.id 40.3 → 27.0 MB on the CLI, 63 → 52 MB in a window. Sleeping tabs share stylesheets, scripts, fonts and images: six tabs in 1.7 MB instead of 2.9 MB |
+| #148 (PR #152) | The site regression suite: 22 saved pages replayed with a frozen clock and the bundled font, compared tile by tile in CI on macOS and Linux |
+| PR #153 | Sine, cosine and exp with the same bits on every platform, after one bit of libm moved SVG arc pixels |
+
+## Phase 9: using it every day (2026-11-17, PRs #154 and #155)
+
+Using Broxee for everyday browsing found what the test pages did not. See [[Screenshot History]] for the
+window as it looks now.
+
+| Issue | What landed |
+|---|---|
+| #135 | ⌘-click and middle click open background tabs in click order, ⌘⇧-click in front, `target=_blank`; hovering a link shows its address |
+| #126 | One error page per cause (DNS, refused, timed out, unreachable, redirects, certificate) and "You're offline", which reloads when a network is back |
+| #101 (part) | `<base href>` and `<base target>`, `Refresh` and `<meta http-equiv=refresh>`, `<noscript>` hidden and inert |
+| #136 (part) | ⌘↑ ⌘↓ to the top and bottom, ⌘← ⌘→ back and forward |
+| #98 (part) | Words in the address field, or Enter in ⌘K when nothing matches, search the web (Bing) |
+| | Tabs left mid-load keep downloading without building and become a sleeping file that builds on return; never a second live page |
+| | The root's and `<body>`'s overflow belong to the viewport: a site went blank below the first screen |
+| #59 (part) | Images scripts add or point elsewhere (lazy loading) are fetched by source, at load or later |
+| #112 (part) | A complete JavaScript `Date` in the system time zone (UTC in replays), ToPrimitive with hints, `location` and `navigator` fields |
+| | Scripts navigate like a link the page followed (redirect pages, "go" buttons), at most 10 hops without input |
+| | `clip: rect()` hides skip links; the User-Agent starts with `Mozilla/5.0`; recorded test pages lose any Google API key (#155) |
+
 ## Lessons that shaped the code
 
 - **Memory is mostly how data is laid out, not how much of it there is.** The stress page went 55.8 → 27.0 MB
@@ -98,3 +137,5 @@ The product features came in quick succession, each closing an issue:
 - **Measure the real window.** The CLI said 49 MB while the window hit 74 MB, because macOS resized the window
   after the first frames and every surface was rebuilt while the old one was still on screen.
 - **Freed memory is not returned memory.** The 60 MB peak in #1 was garbage the allocator kept, not live data.
+- **Real use finds what tests do not.** A week of test pages never caught a site going blank below the first
+  screen, search results that were blank pages, or icons that scripts add. One afternoon of browsing did.
